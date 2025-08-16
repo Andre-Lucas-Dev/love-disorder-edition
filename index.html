@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>O SITE PROMETIDO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="shortcut icon" href="FOTO04.png" type="image/x-icon">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(135deg, #ff69b4 0%, #da70d6 25%, #ba55d3 50%, #9370db 75%, #ffc0cb 100%);
+        background-size: 400% 400%;
+        animation: gradientShift 8s ease infinite;
+        font-family: "Poppins", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      /* Efeito de partículas brilhantes */
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+          radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+          radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+          radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+        background-size: 100px 100px, 80px 80px, 120px 120px;
+        animation: sparkle 6s linear infinite;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      @keyframes sparkle {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-100px); }
+      }
+
+      /* Corações flutuantes */
+      .floating-hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: float 6s infinite linear;
+      }
+
+      .heart:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; font-size: 16px; color: rgba(255, 20, 147, 0.7); }
+      .heart:nth-child(2) { left: 20%; animation-duration: 10s; animation-delay: 1s; font-size: 24px; color: rgba(218, 112, 214, 0.8); }
+      .heart:nth-child(3) { left: 30%; animation-duration: 7s; animation-delay: 2s; font-size: 18px; color: rgba(255, 105, 180, 0.6); }
+      .heart:nth-child(4) { left: 40%; animation-duration: 9s; animation-delay: 0.5s; font-size: 22px; color: rgba(186, 85, 211, 0.7); }
+      .heart:nth-child(5) { left: 50%; animation-duration: 11s; animation-delay: 1.5s; font-size: 20px; color: rgba(147, 112, 219, 0.8); }
+      .heart:nth-child(6) { left: 60%; animation-duration: 8s; animation-delay: 2.5s; font-size: 26px; color: rgba(255, 192, 203, 0.6); }
+      .heart:nth-child(7) { left: 70%; animation-duration: 9s; animation-delay: 0.8s; font-size: 16px; color: rgba(221, 160, 221, 0.7); }
+      .heart:nth-child(8) { left: 80%; animation-duration: 10s; animation-delay: 1.8s; font-size: 24px; color: rgba(199, 21, 133, 0.8); }
+      .heart:nth-child(9) { left: 90%; animation-duration: 7s; animation-delay: 0.3s; font-size: 18px; color: rgba(138, 43, 226, 0.7); }
+      .heart:nth-child(10) { left: 5%; animation-duration: 12s; animation-delay: 2.2s; font-size: 28px; color: rgba(255, 105, 180, 0.8); }
+      .heart:nth-child(11) { left: 15%; animation-duration: 6s; animation-delay: 3s; font-size: 20px; color: rgba(218, 112, 214, 0.6); }
+      .heart:nth-child(12) { left: 35%; animation-duration: 9s; animation-delay: 1.2s; font-size: 22px; color: rgba(186, 85, 211, 0.8); }
+      .heart:nth-child(13) { left: 55%; animation-duration: 8s; animation-delay: 2.8s; font-size: 19px; color: rgba(147, 112, 219, 0.7); }
+      .heart:nth-child(14) { left: 75%; animation-duration: 11s; animation-delay: 0.2s; font-size: 25px; color: rgba(255, 20, 147, 0.6); }
+      .heart:nth-child(15) { left: 85%; animation-duration: 7s; animation-delay: 3.5s; font-size: 17px; color: rgba(221, 160, 221, 0.8); }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 25px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), 
+                    0 0 0 1px rgba(255, 255, 255, 0.3);
+        max-width: 600px;
+        width: 90%;
+        backdrop-filter: blur(15px);
+        position: relative;
+        z-index: 1;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .hand-pointer {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto 30px;
+        border-radius: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: bounce 2s infinite;
+        background-image: url("FOTO03.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-10px);
+        }
+        60% {
+          transform: translateY(-5px);
+        }
+      }
+
+      h1 {
+        color: #ff1493;
+        font-size: 2.5em;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .question {
+        color: #d63384;
+        font-size: 1.8em;
+        margin-bottom: 40px;
+        line-height: 1.4;
+      }
+
+      .buttons-container {
+        display: flex;
+        gap: 30px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        font-family: "Comic Sans MS", "Comic Sans", cursive;
+        font-size: 1.4em;
+        padding: 15px 40px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: bold;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn-sim {
+        background: linear-gradient(45deg, #ff69b4, #ff1493);
+        color: white;
+      }
+
+      .btn-sim:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 20px rgba(255, 20, 147, 0.4);
+      }
+
+      .btn-nao {
+        background: linear-gradient(45deg, #ffc0cb, #ffb6c1);
+        color: #d63384;
+        position: relative;
+        transition: all 0.2s ease;
+      }
+
+      .quiz-container {
+        display: none;
+      }
+
+      .quiz-question {
+        background: #ffe4e1;
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        border-left: 5px solid #ff69b4;
+      }
+
+      .quiz-question h3 {
+        color: #d63384;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+      }
+
+      .quiz-options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .quiz-option {
+        background: white;
+        border: 2px solid #ffb6c1;
+        padding: 10px 15px;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: "Comic Sans MS", "Comic Sans", cursive;
+        font-size: 1.1em;
+      }
+
+      .quiz-option:hover {
+        background: #ffb6c1;
+        color: white;
+        transform: translateX(5px);
+      }
+
+      .quiz-option.selected {
+        background: #ff69b4;
+        color: white;
+        border-color: #ff1493;
+      }
+
+      .submit-quiz {
+        background: linear-gradient(45deg, #ff69b4, #ff1493);
+        color: white;
+        margin-top: 30px;
+      }
+
+      .treasure-chest {
+        display: none;
+        text-align: center;
+        animation: treasureAppear 1s ease-out;
+      }
+
+      @keyframes treasureAppear {
+        0% {
+          opacity: 0;
+          transform: scale(0.5) rotateY(-90deg);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) rotateY(0deg);
+        }
+      }
+
+      .chest-icon {
+        width: 150px;
+        height: 150px;
+        margin: 20px auto;
+        animation: bounce 2s infinite;
+        background-image: url("FOTO01.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        border-radius: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 80px;
+      }
+
+      @keyframes glow {
+        0% {
+          text-shadow: 0 0 20px #642fdf;
+        }
+        100% {
+          text-shadow: 0 0 40px #642fdf, 0 0 60px #3612b8;
+        }
+      }
+
+      .invitation {
+        background: linear-gradient(45deg, #642fdf);
+        color: #e5cb78;
+        padding: 30px;
+        border-radius: 20px;
+        margin-top: 20px;
+        border: 3px solid #642fdf;
+        box-shadow: 0 15px 30px rgba(255, 215, 0, 0.3);
+      }
+
+      .invitation h2 {
+        font-size: 2em;
+        margin-bottom: 15px;
+      }
+
+      .invitation p {
+        font-size: 1.3em;
+        line-height: 1.5;
+      }
+
+      .score {
+        font-size: 1.5em;
+        color: #ff1493;
+        margin-bottom: 20px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Corações flutuantes no fundo -->
+    <div class="floating-hearts">
+      <div class="heart">♥</div>
+      <div class="heart">♥</div>
+      <div class="heart">♥</div>
+      <div class="heart">♥</div>
+      <div class="heart">♥</div>
+      <div class="heart">♥</div>
+      <div class="heart">♥</div>
+      <div class="heart">♥</div>
+      <div class="heart">♥</div>
+      <div class="heart">♥</div>
+      <div class="heart">♥</div>
+      <div class="heart">♥</div>
+      <div class="heart">♥</div>
+      <div class="heart">♥</div>
+      <div class="heart">♥</div>
+    </div>
+
+    <div class="container">
+      <div id="welcome-screen">
+        <div class="hand-pointer"></div>
+        <h1>
+          Surpresa especial para minha gatinha 
+        </h1>
+        <p class="question">
+          responda 5 perguntas e receba um premio se acerta mais de 3
+        </p>
+        <div class="buttons-container">
+          <button class="btn btn-sim" onclick="startQuiz()">SIM</button>
+          <button class="btn btn-nao" id="btnNao" onclick="moveButton()">
+            NÃO
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-screen" class="quiz-container">
+        <h1>TESTE DE AMOR SE ERRAR É MÃO NA CARA</Main></h1>
+        <div id="quiz-questions"></div>
+        <button class="btn submit-quiz" onclick="submitQuiz()">enviar</button>
+      </div>
+
+      <div id="result-screen" class="treasure-chest">
+        <div class="score" id="score-display"></div>
+        <div class="chest-icon"></div>
+        <div class="invitation">
+          <h2>🌟 PARABÉNS! 🌟</h2>
+          <p>voce conseguiu chegar aqui!! tome seu premio</p>
+          <br />
+          <p>
+            Mas espera, você achou que ia ser fácil assim? vai trabalhar um
+            pouco mais por isso!
+          </p>
+          <p> Brincadeira! Aqui está seu prêmio: um convite para ir no cinema! 🍿🎬
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const questions = [
+        {
+          question: "Qual foi o presente que  você me deu que eu mais odiei?",
+          options: ["Sapato", "Camiseta", "Relógio", "Bota"],
+          correct: 0,
+        },
+        {
+          question:
+            "Qual comida eu nunca divido nem sob tortura?",
+          options: [
+            "Strogonoff",
+            "Pizza",
+            "hamburguer",
+            "Arroz",
+          ],
+          correct: 0,
+        },
+        {
+          question: "Se eu fosse um animal, qual mais combina comigo?",
+          options: ["Gatinho", "Leão", "cachorrão", "pinguim"],
+          correct: 0,
+        },
+        {
+          question:
+            "Qual é o ser que eu mais amo na vida?",
+          options: ["Wellinton", "Ana Flavia", "Gerislandia", "Yasuo"],
+          correct: 2,
+        },
+        {
+          question: "quando foi o dia que a gente se conheceu?",
+          options: [
+            "28 de setembro",
+            "07 de dezembro",
+            "30 de setembro",
+            "1 de outubro",
+          ],
+          correct: 1,
+        },
+      ];
+
+      let userAnswers = [];
+      let buttonMoves = 0;
+
+      function moveButton() {
+        const btnNao = document.getElementById("btnNao");
+        buttonMoves++;
+
+        const randomX = Math.random() * 200 - 100;
+        const randomY = Math.random() * 100 - 50;
+
+        btnNao.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${
+          buttonMoves * 45
+        }deg)`;
+        btnNao.style.transition = "transform 0.3s ease";
+
+        if (buttonMoves > 3) {
+          btnNao.textContent = "Para que tá feio";
+        }
+      }
+
+      function startQuiz() {
+        document.getElementById("welcome-screen").style.display = "none";
+        document.getElementById("quiz-screen").style.display = "block";
+        loadQuestions();
+      }
+
+      function loadQuestions() {
+        const container = document.getElementById("quiz-questions");
+        container.innerHTML = "";
+
+        questions.forEach((q, index) => {
+          const questionDiv = document.createElement("div");
+          questionDiv.className = "quiz-question";
+          questionDiv.innerHTML = `
+                    <h3>pergunta ${index + 1}: ${q.question}</h3>
+                    <div class="quiz-options">
+                        ${q.options
+                          .map(
+                            (option, i) =>
+                              `<div class="quiz-option" onclick="selectOption(${index}, ${i})" data-question="${index}" data-option="${i}">
+                                ${option}
+                            </div>`
+                          )
+                          .join("")}
+                    </div>
+                `;
+          container.appendChild(questionDiv);
+        });
+      }
+
+      function selectOption(questionIndex, optionIndex) {
+        const allOptions = document.querySelectorAll(
+          `[data-question="${questionIndex}"]`
+        );
+        allOptions.forEach((opt) => opt.classList.remove("selected"));
+
+        event.target.classList.add("selected");
+        userAnswers[questionIndex] = optionIndex;
+      }
+
+      function submitQuiz() {
+        if (userAnswers.length < questions.length) {
+          alert("tem q responder tudo né gatinhaaa");
+          return;
+        }
+
+        let correctAnswers = 0;
+        questions.forEach((q, index) => {
+          if (userAnswers[index] === q.correct) {
+            correctAnswers++;
+          }
+        });
+
+        document.getElementById("quiz-screen").style.display = "none";
+
+        if (correctAnswers >= 3) {
+          document.getElementById(
+            "score-display"
+          ).textContent = `você acertou ${correctAnswers} de ${questions.length} perguntas!`;
+          document.getElementById("result-screen").style.display = "block";
+        } else {
+          alert(
+            `qi pena! voce acertou apenas ${correctAnswers} de ${questions.length} perguntas. tente novamente!`
+          );
+          location.reload();
+        }
+      }
+    </script>
+  </body>
+</html>
